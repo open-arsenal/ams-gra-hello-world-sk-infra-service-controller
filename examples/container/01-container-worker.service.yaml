@@ -1,0 +1,17 @@
+id: container-worker
+runtime: container
+reference: quay.io/almalinuxorg/almalinux:10.2-20261114
+command:
+  - sleep
+  - "60"
+dependencies: []
+lifecycle:
+  desired_state: running
+  restart_policy: always
+  startup_timeout_seconds: 30
+  shutdown_timeout_seconds: 10
+resources:
+  cpu: "1"
+  memory: "512Mi"
+  networks:
+    - hwsk-devkit

@@ -1,0 +1,37 @@
+# Service Controller — Development Overlay
+#
+# Usage:
+#   podman-compose -f compose.yaml -f compose.dev.yaml up
+#
+# Overrides service-controller service to use the builder image with local source
+# mounted at /workspace, so you can rebuild inside the container without
+# building a new runtime image each time.
+
+services:
+  service-controller:
+    build:
+      context: .
+      dockerfile: Containerfile
+      target: builder
+    image: registry.gitlab.com/open-arsenal/ams-gra/hello-world-sk/infra/service-controller/builder:latest
+    volumes:
+      - .:/workspace:Z
+      - service-controller-cargo-registry:/usr/local/cargo/registry
+      - service-controller-cargo-git:/usr/local/cargo/git
+      - service-controller-target:/workspace/target
+    working_dir: /workspace
+    command: cargo run -- examples/binary
+    environment:
+      RUST_LOG: ${SERVICE_CONTROLLER_LOG_LEVEL:-debug}
+      SERVICE_CONTROLLER_HEALTH_ADDRESS: ${SERVICE_CONTROLLER_HEALTH_ADDRESS:-0.0.0.0}
+      HEALTH_PORT: "21324"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:21324/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  service-controller-cargo-registry:
+  service-controller-cargo-git:
+  service-controller-target:

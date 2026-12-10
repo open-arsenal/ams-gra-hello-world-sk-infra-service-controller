@@ -1,0 +1,2 @@
+doc-valid-idents = ["AMS", "GRA", "MASI", "MPU", "MFA", "MEL", "OMS", "CAL", "BIT", "OTLP", "UCI", "PID", "YAML", "OWP", "WebSocket", "OpenTelemetry"]
+too-many-arguments-threshold = 8
