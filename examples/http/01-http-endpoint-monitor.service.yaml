@@ -1,0 +1,11 @@
+id: http-endpoint-monitor
+runtime: http
+reference: 127.0.0.1
+dependencies: []
+lifecycle:
+  desired_state: running
+  restart_policy: always
+  startup_timeout_seconds: 30
+health_check:
+  port: 21312
+  path: /health
