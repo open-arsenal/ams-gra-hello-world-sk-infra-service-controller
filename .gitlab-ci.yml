@@ -1,0 +1,48 @@
+# ==============================================================================
+# Service Controller GitLab CI Configuration
+# Reusable component templates/hwsk-service.yml from ci-components
+# ==============================================================================
+
+variables:
+  SLEET_VERSION: "v2026.11.01"
+
+include:
+  - component: $CI_SERVER_FQDN/$HELLO_WORLD_SK_NAMESPACE/ci-components/hwsk-service@v2.0.1
+    inputs:
+      project_name: "service-controller"
+      publish_artifacts:
+        - "/build/target/release/service-controller"
+
+# ── Builder Override (Sleet Source Ref) ──────────────────────────────────────
+
+.build-builder-base:
+  before_script:
+    - buildah --version
+    - buildah login -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}" "${CI_REGISTRY}"
+    - export BUILDER_EXTRA_BUILD_ARGS="--build-arg SLEET_REF=$(hwsk-resolve-ref --dep-version "${SLEET_VERSION}" --mode git)"
+
+# ── Runner Tuning ─────────────────────────────────────────────────────────────
+
+build-builder-amd64:
+  tags:
+    - $RUNNER_TAG_LINUX_AMD64_LARGE
+
+build-builder-arm64:
+  tags:
+    - $RUNNER_TAG_LINUX_ARM64_LARGE
+
+validate-amd64:
+  tags:
+    - $RUNNER_TAG_LINUX_AMD64_LARGE
+
+validate-arm64:
+  tags:
+    - $RUNNER_TAG_LINUX_ARM64_MEDIUM
+
+build-runtime-amd64:
+  tags:
+    - $RUNNER_TAG_LINUX_AMD64_LARGE
+
+build-runtime-arm64:
+  tags:
+    - $RUNNER_TAG_LINUX_ARM64_MEDIUM

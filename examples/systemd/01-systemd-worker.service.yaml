@@ -1,0 +1,13 @@
+id: systemd-worker
+runtime: systemd
+reference: sleep
+command:
+  - "300"
+env:
+  - DEMO_VAR=systemd-runtime
+dependencies: []
+lifecycle:
+  desired_state: running
+  restart_policy: always
+  startup_timeout_seconds: 10
+  shutdown_timeout_seconds: 10

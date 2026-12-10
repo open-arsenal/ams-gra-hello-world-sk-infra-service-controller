@@ -1,0 +1,8 @@
+[
+  {
+    "variable": "SERVICE_CONTROLLER_HEALTH_PORT",
+    "default": 21324,
+    "protocol": "http",
+    "description": "Health, readiness, and status probe endpoint"
+  }
+]

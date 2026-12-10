@@ -1,0 +1,11 @@
+id: heartbeat-worker
+runtime: binary
+reference: sleep
+command:
+  - "60"
+dependencies: []
+lifecycle:
+  desired_state: running
+  restart_policy: always
+  startup_timeout_seconds: 30
+  shutdown_timeout_seconds: 10
